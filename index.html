@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meet Women Near You</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://i.imgur.com/BbYwzYl.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.65);
+      min-height: 100vh;
+      padding: 50px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #ffd700;
+      margin-top: 0;
+    }
+
+    p {
+      font-size: 18px;
+      margin: 15px 0 30px;
+    }
+
+    .cta-button {
+      background-color: #ff3366;
+      color: white;
+      padding: 15px 35px;
+      font-size: 20px;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #cc0044;
+    }
+
+    #countdown {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #00ffcc;
+    }
+
+    .warning {
+      font-size: 14px;
+      margin-top: 40px;
+      color: #ccc;
+    }
+
+    .cookie-popup {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: rgba(0,0,0,0.9);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      z-index: 1000;
+    }
+
+    .cookie-popup button {
+      margin-left: 15px;
+      padding: 8px 15px;
+      background-color: #ff3366;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Exit Popup */
+    #exitPopup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      color: white;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    #exitPopup div {
+      background: #222;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 90%;
+    }
+
+    #exitPopup h3 {
+      margin-top: 0;
+      color: #ff3366;
+    }
+
+    #exitPopup a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: #ff3366;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    /* Floating CTA */
+    .floating-cta {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff3366;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 16px;
+      text-decoration: none;
+      z-index: 999;
+      box-shadow: 0 0 10px black;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 28px; }
+      h2 { font-size: 20px; }
+      p  { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <h1><span id="geo">Attractive Women</span> Want to Meet You</h1>
+    <h2>Real Singles Are Online Now!</h2>
+    <p>Sign up for FREE – No credit card required</p>
+    <div id="countdown">Hurry! Offer expires in <span id="timer">05:00</span></div>
+    <a class="cta-button" href="https://timeformeeting.com/s52dmhgC?aid=xhZcFYhZY&kid=TZFPPTTSP">Find Women Near You</a>
+    <div class="warning">18+ Only | This site contains adult content.</div>
+  </div>
+
+  <!-- Floating CTA -->
+  <a class="floating-cta" href="https://timeformeeting.com/s52dmhgC?aid=xhZcFYhZY&kid=TZFPPTTSP">Start Chatting ❤️</a>
+
+  <!-- Exit Intent Popup -->
+  <div id="exitPopup">
+    <div>
+      <h3>Wait! Don't Leave Yet!</h3>
+      <p>Local women are waiting to meet you. It only takes 30 seconds to sign up!</p>
+      <a href="https://timeformeeting.com/s52dmhgC?aid=xhZcFYhZY&kid=TZFPPTTSP">Join Now!</a>
+    </div>
+  </div>
+
+  <!-- Geo-location Script -->
+  <script>
+    fetch('https://ipapi.co/json')
+      .then(response => response.json())
+      .then(data => {
+        const city = data.city || "Your Area";
+        document.getElementById("geo").innerText = `Women Near ${city}`;
+      })
+      .catch(() => {
+        document.getElementById("geo").innerText = "Women In Your Area";
+      });
+  </script>
+
+  <!-- Countdown Timer Script -->
+  <script>
+    let timeLeft = 300; // 5 minutes
+    const timerDisplay = document.getElementById("timer");
+
+    function updateTimer() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      if (timeLeft > 0) {
+        timeLeft--;
+        setTimeout(updateTimer, 1000);
+      }
+    }
+    updateTimer();
+  </script>
+
+  <!-- Exit Intent Script -->
+  <script>
+    let shownExit = false;
+    document.addEventListener('mouseout', function(e) {
+      if (!shownExit && e.clientY < 50) {
+        document.getElementById('exitPopup').style.display = 'flex';
+        shownExit = true;
+      }
+    });
+  </script>
+
+  <!-- Cookie Consent -->
+  <div class="cookie-popup" id="cookiePopup">
+    This site uses cookies to give you the best experience. 
+    <button onclick="acceptCookies()">Got it!</button>
+  </div>
+  <script>
+    function acceptCookies() {
+      document.getElementById("cookiePopup").style.display = "none";
+      localStorage.setItem("cookiesAccepted", "true");
+    }
+
+    window.onload = function () {
+      if (localStorage.getItem("cookiesAccepted") === "true") {
+        document.getElementById("cookiePopup").style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
